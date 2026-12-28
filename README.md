@@ -18,7 +18,7 @@ CineBites is a Flask-based theater canteen application with customer accounts, A
 
 ```powershell
 cd D:\mypersonalprojects
-python -m pip install flask
+python -m pip install -r requirements.txt
 python app.py
 ```
 
@@ -26,6 +26,15 @@ Open:
 
 - Customer app: http://127.0.0.1:5000/
 - Admin dashboard: http://127.0.0.1:5000/admin
+
+## Install as an app
+
+CineBites is installable as a Progressive Web App (PWA) on supported browsers.
+
+1. Start the Flask server.
+2. Open `http://127.0.0.1:5000/`.
+3. Select **Install app** in the header, or use the browser menu.
+4. Keep the Flask server running while using the installed app.
 
 ## Environment variables
 

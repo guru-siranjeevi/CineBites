@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e50914">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons/icon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
     <title>CineBites</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='script.js') }}?v=6" defer></script>
@@ -11,6 +17,7 @@
     <header class="site-header">
         <a class="brand" href="/" aria-label="CineBites home">CINE<span>BITES</span></a>
         <div class="header-actions">
+            <button class="install-button" id="install-app" type="button" hidden>Install app</button>
             <button class="cart-button" id="cart" type="button" aria-label="Open cart" aria-controls="cart-sidebar"><span id="cart-label">Cart (0)</span></button>
             <button class="profile-button" id="profile-button" type="button" aria-label="Open profile menu"><span class="avatar" id="avatar">U</span><span id="profile-name">Profile</span></button>
         </div>
