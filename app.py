@@ -1,11 +1,14 @@
 import json
 import os
 import sqlite3
+import socket
 import urllib.request
 import urllib.error
 from pathlib import Path
 
-from flask import Flask, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+from flask import Flask, jsonify, redirect, render_template, request, send_file, send_from_directory, session, url_for
+import qrcode
+from io import BytesIO
 from werkzeug.security import check_password_hash, generate_password_hash
 
 
@@ -150,6 +153,33 @@ def login():
     if "user_id" in session:
         return redirect(url_for("admin" if session.get("role") == "admin" else "index"))
     return render_template("login.html")
+
+
+def lan_url():
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.connect(("8.8.8.8", 80))
+            ip_address = probe.getsockname()[0]
+    except OSError:
+        ip_address = "127.0.0.1"
+    return f"http://{ip_address}:5000/"
+
+
+@app.route("/install")
+def install():
+    return render_template("install.html", app_url=lan_url())
+
+
+@app.route("/install/qr.png")
+def install_qr():
+    qr = qrcode.QRCode(box_size=12, border=4)
+    qr.add_data(lan_url())
+    qr.make(fit=True)
+    image = qr.make_image(fill_color="#0b0b0c", back_color="white")
+    output = BytesIO()
+    image.save(output, format="PNG")
+    output.seek(0)
+    return send_file(output, mimetype="image/png", max_age=0)
 
 
 @app.route("/service-worker.js")
@@ -609,4 +639,4 @@ def chat():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host="0.0.0.0", port=5000)

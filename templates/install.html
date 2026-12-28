@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e50914">
+    <title>Install CineBites</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+</head>
+<body>
+    <main class="install-page">
+        <section class="install-card">
+            <p class="eyebrow">CineBites app</p>
+            <h1>Scan to install</h1>
+            <img class="install-qr" src="{{ url_for('install_qr') }}" alt="QR code for CineBites">
+            <p class="install-url">{{ app_url }}</p>
+            <ol>
+                <li>Connect your phone to the same Wi-Fi network.</li>
+                <li>Scan this QR code with your camera.</li>
+                <li>Open Chrome or Safari, then choose <strong>Add to Home Screen</strong>.</li>
+            </ol>
+            <a class="back-button" href="/">Open CineBites</a>
+        </section>
+    </main>
+</body>
+</html>

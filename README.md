@@ -36,6 +36,14 @@ CineBites is installable as a Progressive Web App (PWA) on supported browsers.
 3. Select **Install app** in the header, or use the browser menu.
 4. Keep the Flask server running while using the installed app.
 
+## Install on a phone with QR
+
+1. Start the server with `python app.py`.
+2. Open `http://127.0.0.1:5000/install` on the computer.
+3. Keep the phone and computer on the same Wi-Fi network.
+4. Scan the QR code and open the displayed local address.
+5. In Chrome or Safari, use **Add to Home Screen**.
+
 ## Environment variables
 
 Optional settings:

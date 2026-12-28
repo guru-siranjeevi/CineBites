@@ -465,6 +465,57 @@ button, a {
     border-color: var(--red);
 }
 
+.install-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(229, 9, 20, 0.18), transparent 32%),
+        #0b0b0c;
+    padding: 24px;
+}
+
+.install-card {
+    width: min(460px, 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    background: #17171a;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    padding: 30px;
+    text-align: center;
+}
+
+.install-card h1 {
+    margin: 6px 0 20px;
+    font-size: 42px;
+}
+
+.install-qr {
+    width: min(300px, 100%);
+    aspect-ratio: 1;
+    display: block;
+    margin: 0 auto 14px;
+    border: 10px solid #fff;
+    border-radius: 12px;
+}
+
+.install-url {
+    color: #ddd;
+    font-size: 15px;
+    word-break: break-all;
+}
+
+.install-card ol {
+    margin: 20px auto;
+    padding-left: 22px;
+    color: #bdbdc3;
+    text-align: left;
+}
+
+.install-card ol li {
+    margin: 8px 0;
+}
+
 .auth-page {
     min-height: 100vh;
     display: grid;
@@ -1048,6 +1099,24 @@ button, a {
     background: var(--red);
     color: #fff;
     transform: translateY(-2px);
+}
+
+.install-link {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    padding: 0 14px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.install-link:hover {
+    border-color: var(--red);
+    background: var(--red);
 }
 
 .profile-button {
