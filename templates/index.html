@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBites</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}?v=6" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="CineBites home">CINE<span>BITES</span></a>
+        <div class="header-actions">
+            <button class="cart-button" id="cart" type="button" aria-label="Open cart" aria-controls="cart-sidebar"><span id="cart-label">Cart (0)</span></button>
+            <button class="profile-button" id="profile-button" type="button" aria-label="Open profile menu"><span class="avatar" id="avatar">U</span><span id="profile-name">Profile</span></button>
+        </div>
+    </header>
+
+    <div class="profile-menu" id="profile-menu" aria-hidden="true">
+        <div class="profile-summary"><span class="avatar avatar-large" id="menu-avatar">U</span><div><strong id="menu-name">User</strong><p id="menu-username">@username</p></div></div>
+        <button type="button" data-profile-action="settings">Profile &amp; settings</button>
+        <button type="button" data-profile-action="feedback">Send feedback</button>
+        <button type="button" data-profile-action="logout" class="logout-action">Log out</button>
+    </div>
+
+    <div class="modal-backdrop" id="settings-backdrop"></div>
+    <section class="settings-modal" id="settings-modal" aria-hidden="true">
+        <div class="modal-header"><div><p class="eyebrow">Account</p><h2>Profile &amp; settings</h2></div><button type="button" data-close-modal="settings-modal">&times;</button></div>
+        <form id="profile-form">
+            <label>Full name<input id="profile-full-name" type="text" required></label>
+            <label>Username<input id="profile-username" type="text" required></label>
+            <div class="password-section"><p>Change password</p><label>Current password<input id="current-password" type="password" autocomplete="current-password"></label><label>New password<input id="new-password" type="password" autocomplete="new-password" minlength="6"></label></div>
+            <p class="form-error" id="profile-error"></p>
+            <button class="primary-modal-button" type="submit">Save changes</button>
+        </form>
+    </section>
+
+    <section class="settings-modal feedback-modal" id="feedback-modal" aria-hidden="true">
+        <div class="modal-header"><div><p class="eyebrow">Help us improve</p><h2>Send feedback</h2></div><button type="button" data-close-modal="feedback-modal">&times;</button></div>
+        <form id="feedback-form">
+            <label>Rating</label>
+            <div class="rating-buttons" id="rating-buttons">
+                <button type="button" data-rating="1">1</button><button type="button" data-rating="2">2</button><button type="button" data-rating="3">3</button><button type="button" data-rating="4">4</button><button type="button" data-rating="5">5</button>
+            </div>
+            <label>Message<textarea id="feedback-message" rows="5" placeholder="Tell us what could be better..." required></textarea></label>
+            <p class="form-error" id="feedback-error"></p>
+            <button class="primary-modal-button" type="submit">Submit feedback</button>
+        </form>
+    </section>
+
+    <main>
+        <section class="hero" aria-label="CineBites menu">
+            <img src="{{ url_for('static', filename='images/melanie-stander-buKjPkyR7OA-unsplash.jpg') }}" alt="Movie theater snacks">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="eyebrow">Now serving</p>
+                <h1>Interval Menu</h1>
+                <p>Skip the waiting time. Grab your favorites before the next scene.</p>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">The best seats deserve</p>
+                    <h2>Popcorn &amp; More</h2>
+                </div>
+            </div>
+
+            <article class="foods" id="menu-grid"></article>
+        </section>
+    </main>
+
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <aside id="cart-sidebar" aria-hidden="true">
+        <div class="cart-header"><div><p class="eyebrow">Your order</p><h2>My Cart</h2></div><button id="close-cart" type="button" aria-label="Close cart">&times;</button></div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer"><div class="cart-total"><span>Total</span><strong>&#8377;<span id="total">0</span></strong></div><button id="place-order" type="button">Place Order</button></div>
+        <div class="delivery-details">
+            <label for="customer-name">Name <span>(optional)</span></label>
+            <input id="customer-name" type="text" placeholder="Your name" autocomplete="name">
+            <label for="seat-number">Seat number</label>
+            <input id="seat-number" type="text" placeholder="e.g. A12" maxlength="12">
+        </div>
+    </aside>
+    <button class="ai-launcher" id="ai-launcher" type="button" aria-label="Open AI snack assistant">AI</button>
+    <section class="ai-panel" id="ai-panel" aria-hidden="true">
+        <div class="ai-header"><div><p class="eyebrow">Cine assistant</p><h2>Pick the perfect snack</h2></div><button id="close-ai" type="button" aria-label="Close AI assistant">&times;</button></div>
+        <div class="ai-messages" id="ai-messages">
+            <div class="ai-message assistant">Welcome to CineBites! Ask me for a snack or drink recommendation.</div>
+        </div>
+        <div class="ai-prompts">
+            <button type="button" data-prompt="Add popcorn and coke">Add popcorn + coke</button>
+            <button type="button" data-prompt="Suggest a cheap combo">Budget combo</button>
+        </div>
+        <form class="ai-form" id="ai-form">
+            <input id="ai-input" type="text" placeholder="Suggest a combo..." autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </section>
+</body>
+</html>

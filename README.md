@@ -1,0 +1,40 @@
+# CineBites
+
+CineBites is a Flask-based theater canteen application with customer accounts, AI-assisted ordering, cart and inventory management, delivery status tracking, profile settings, and customer feedback.
+
+## Features
+
+- Customer registration and secure password login
+- Role-based admin access
+- AI snack recommendations and AI cart actions
+- Live menu cards with available stock counts
+- Server-side stock validation and automatic stock deduction
+- Cart quantities and seat-based checkout
+- Admin order workflow: received, preparing, ready, delivered
+- Admin menu, price, availability, and stock management
+- Customer profiles, password changes, logout, and feedback
+
+## Run locally
+
+```powershell
+cd D:\mypersonalprojects
+python -m pip install flask
+python app.py
+```
+
+Open:
+
+- Customer app: http://127.0.0.1:5000/
+- Admin dashboard: http://127.0.0.1:5000/admin
+
+## Environment variables
+
+Optional settings:
+
+```text
+CINEBITES_SECRET=replace-with-a-long-random-secret
+CINEBITES_ADMIN_USERNAME=your-admin-username
+CINEBITES_ADMIN_PASSWORD=replace-with-a-strong-password
+OPENAI_API_KEY=your-openai-api-key
+OPENAI_MODEL=gpt-4o-mini
+```

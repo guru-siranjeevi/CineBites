@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBites Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='admin.js') }}?v=3" defer></script>
+</head>
+<body class="admin-body">
+    <header class="admin-header">
+        <a class="brand" href="/">CINE<span>BITES</span></a>
+        <div class="admin-header-actions"><div><span class="live-dot"></span> Live orders</div><button id="admin-logout" type="button">Log out</button></div>
+    </header>
+    <main class="admin-main">
+        <div class="admin-heading">
+            <div><p class="eyebrow">Counter dashboard</p><h1>Order delivery</h1></div>
+            <button id="refresh-orders" type="button">Refresh</button>
+        </div>
+        <div class="order-stats" id="order-stats"></div>
+        <div class="orders-grid" id="orders-grid"></div>
+        <section class="menu-admin">
+            <div class="admin-heading menu-admin-heading">
+                <div><p class="eyebrow">Menu management</p><h2>Add or edit items</h2></div>
+                <button id="toggle-menu-form" type="button">+ Add item</button>
+            </div>
+            <form class="menu-form" id="menu-form">
+                <input id="menu-name" type="text" placeholder="Item name" required>
+                <input id="menu-category" type="text" placeholder="Category" value="Snack">
+                <input id="menu-price" type="number" min="0" placeholder="Price" required>
+                <input id="menu-stock" type="number" min="0" placeholder="Stock" value="50" required>
+                <input id="menu-description" type="text" placeholder="Description">
+                <input id="menu-image" type="text" placeholder="Image filename (optional)">
+                <button type="submit">Save item</button>
+            </form>
+            <div class="menu-table" id="menu-table"></div>
+        </section>
+        <section class="feedback-admin">
+            <div class="admin-heading menu-admin-heading"><div><p class="eyebrow">Customer input</p><h2>Feedback</h2></div><button id="refresh-feedback" type="button">Refresh</button></div>
+            <div class="feedback-list" id="feedback-list"></div>
+        </section>
+    </main>
+</body>
+</html>
